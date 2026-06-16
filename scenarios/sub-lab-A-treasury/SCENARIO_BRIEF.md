@@ -48,8 +48,14 @@ Save these to `outputs/` before the debrief:
 
 | File | What It Contains |
 |---|---|
+| `scripts/profile_treasury.py` | Profiling script — runs against the raw dataset and flags all 11 quality issues |
 | `outputs/A_profile.md` | Payment dataset profile — row count, null counts, data quality issues |
 | `scripts/clean_treasury.py` | Cleaning script — every transformation commented and justified |
+| `outputs/treasury_payments_clean.csv` | Cleaned dataset used for all analysis |
+| `outputs/A_reconciliation.txt` | Row-count audit trail from 500 raw rows to final analysis-valid denominator |
+| `outputs/A_cleaning_decisions.md` | All transformations documented with business justification |
+| `scripts/eda_treasury.py` | Reproducible EDA script — all 4 analyses in sequence |
+| `outputs/A_eda_summary.txt` | 6-line plain-text EDA summary (cross-validated by dashboard) |
 | `outputs/A_eda_findings.md` | EDA findings — 4 structured analyses ready to brief the Head of Operations |
 | `scripts/visualize_treasury.py` | Python script that generates 3 interactive charts |
 | `outputs/A_dashboard.html` | Single interactive dashboard with summary header and 3 labeled charts showing anomaly patterns across payment types and time |

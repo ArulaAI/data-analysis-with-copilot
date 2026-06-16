@@ -1,11 +1,11 @@
 # Cleaning Decisions Log
-**Stage:** 2 | **Agent Mode:** Data Cleaning Engineer | **Time Budget:** 25 min
+**Phase:** 2 | **Agent Mode:** Data Cleaning Engineer | **Time Budget:** 25 min
 **Save to:** `outputs/[X]_cleaning_decisions.md` *(replace [X] with your scenario letter: A, B, or C)*
 
 ---
 
 ## Purpose
-This document records every transformation applied to your scenario dataset. It is the audit trail for cleaning decisions — required for any analysis conducted on financial or operational data. Every row drop and imputation must have a written business justification.
+This document records every transformation applied to your scenario dataset. It is the audit trail for cleaning decisions, required for any analysis conducted on financial or operational data. Every row drop and imputation must have a written business justification.
 
 ---
 
