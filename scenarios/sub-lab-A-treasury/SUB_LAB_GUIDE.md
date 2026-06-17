@@ -67,20 +67,10 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
 
 > **Before prompting:** Read `data/treasury_schema.md` — specifically the Known Issues section. Sentinel values (`999` in `prior_alerts_90d`, `-1` in `analyst_confidence`), invalid flag values (`anomaly_confirmed = 2`), out-of-range `risk_score` values (valid range: 0.0 to 1.0), and `counterparty_masked` are all documented there.
 
-> **TIP: Fail-first baseline.** Before running the full profile, run this one-liner in the terminal and note the number it produces.
-> ```python
-> import pandas as pd
-> df = pd.read_excel('data/treasury_payments.xlsx', engine='openpyxl')
-> print(f"Baseline anomaly rate (raw, uncleaned): {(df['anomaly_confirmed'] == 1).sum()}/{len(df)} = {(df['anomaly_confirmed'] == 1).mean():.1%}")
-> ```
-> By the end of Phase 2A you will have a corrected denominator. The two numbers will not match — and the gap is exactly what the profiling and cleaning work buys you.
-
 1. Open Copilot Chat → select **Data Profiling Analyst** from Agent dropdown
 
 2. **Recommended prompt:**
    Select **Data Profiling Analyst** from the Agent dropdown, then type `/data-profiling` and attach `#data/treasury_payments.xlsx` and `#data/treasury_schema.md`
-
-   > **Tip:** Always use the Agent dropdown first, then type your prompt. Do not type `/` and browse the slash command list — built-in commands like `/tests` appear in the same list and will produce an error if selected by mistake.
 
    **Or use this custom prompt:**
    ```
@@ -143,8 +133,6 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
 
 2. **Recommended prompt:**
    Select **Data Cleaning Engineer** from the Agent dropdown, then type `/data-cleaning` and attach `#data/treasury_payments.xlsx` and `#outputs/A_profile.md`
-
-   > **Tip:** Always use the Agent dropdown first, then type your prompt. Do not type `/` and browse the slash command list — built-in commands like `/tests` appear in the same list and will produce an error if selected by mistake.
 
    **Or run these steps manually:**
 
@@ -319,8 +307,6 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
 
 5. **Recommended prompt:**
    Select **Exploratory Data Analyst** from the Agent dropdown, then type `/eda-analysis` and attach `#outputs/treasury_payments_clean.csv` and `#outputs/A_reconciliation.txt`
-
-   > **Tip:** Always use the Agent dropdown first, then type your prompt. If you use the `/eda-analysis` slash command, follow each output section with the corresponding finding format from the prompts below to capture your findings.
 
    **Or run these four focused prompts individually — one at a time, read the output before proceeding to the next:**
 
@@ -543,8 +529,6 @@ Build a self-contained HTML dashboard that visualizes the three core findings fr
 
 2. **Recommended prompt:**
    Select **Visualization Architect** from the Agent dropdown, then type `/data-visualization` and attach `#outputs/treasury_payments_clean.csv` and `#outputs/A_eda_findings.md`
-
-   > **Tip:** Always use the Agent dropdown first, then type your prompt. Do not type `/` and browse the slash command list — built-in commands like `/tests` appear in the same list and will produce an error if selected by mistake.
 
    **Or use this custom prompt:**
    ```
