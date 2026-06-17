@@ -11,13 +11,16 @@ Follow these steps using GitHub Copilot for ALL work. Complete phases in order.
 
 ## The Situation
 
-You are a Treasury Data Analyst on the Operations Risk team at **Meridian Asset Management**, a fictional institutional asset manager. The Treasury Operations team monitors large-value payment flows across five regions and four client segments — Pension Funds, Sovereign Wealth funds, Family Offices, and Endowments. When a payment deviates from established patterns in amount, timing, or counterparty behavior, it is flagged for analyst review.
+You are a Treasury Data Analyst at **Meridian Asset Management**. The team has just closed its Q4 2024 payment review cycle — 500 flagged payments, not yet briefed to the Head of Operations.
 
-At the end of Q4 2024, the team completed its quarterly review cycle. The results have not yet been briefed to the Head of Treasury Operations. Before that briefing can happen, someone needs to make sense of the raw flagged-payment data: confirm what was actually anomalous, identify where the risk is concentrated, and determine whether the team's risk scoring model is doing its job.
+Your job: clean the raw data, run four analytical questions, and produce a dashboard briefing ready for leadership. The data has known quality issues that will skew results if left unaddressed. Fix them first, then answer:
 
-That task has landed with you. You have been handed `data/treasury_payments.xlsx` — 500 flagged payment records from Q4 2024. The data has not been cleaned. It contains known quality issues that will affect your analysis if left unaddressed. Your job is to profile the data, clean it, run four analytical questions that build toward a briefing, and produce a visualization dashboard the Head of Operations can review.
+- Which payment type and client segment has the highest confirmed anomaly rate?
+- Is anomaly volume trending up, spiking, or flat across Q4?
+- Which region carries the greatest confirmed dollar exposure?
+- Is the risk scoring model actually separating anomalies from non-anomalies?
 
-By the end of this scenario you will have answered: which payment types and client segments carry the highest confirmed anomaly rate, whether the anomaly volume is trending up or is a one-week spike, which region represents the greatest dollar exposure, and whether the risk scoring model is reliably separating confirmed anomalies from non-anomalies. Those four answers are the briefing.
+Those four answers are the briefing.
 
 ---
 
