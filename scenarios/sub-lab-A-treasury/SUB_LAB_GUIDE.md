@@ -332,7 +332,10 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
         — order by rate descending
         — label the single highest-rate cell with *** (three asterisks)
    Constraints: Use only rows where anomaly_confirmed is in {0, 1}. Do not print counterparty_masked.
-   Format: Four labeled tables. No charts.
+   Format: Four labeled tables. No charts. Then a Narrative section: write 3 to 4 sentences in plain English
+     explaining which combination carries the headline risk, how concentrated it is relative to the
+     portfolio average, whether the sample sizes are large enough to brief leadership, and what action
+     a Treasury Operations manager should consider based on this finding.
    Checks: Confirm per-category rates are consistent with the overall rate.
 
    After printing the analysis, write Finding 1 to outputs/A_eda_findings.md:
@@ -344,6 +347,9 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
    Highest cross-tab cell: [type] x [segment] = [rate]% (n=[count]) <- headline risk
    Sample size flag: [note "(small sample — interpret with caution)" if n < 30, else "sample size adequate"]
    Copilot confidence: [does the cross-tab result have enough data to be actionable? one sentence]
+   Briefing summary: [2 to 3 sentences in plain English — what is the concentration story, how much higher
+     is the top combination versus the portfolio average, and what does this mean for where to focus
+     investigation resources?]
    ```
 
    ---
@@ -372,7 +378,11 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
            Spike: one week is 2x or more the rolling average; surrounding weeks are near the mean
            Noise: neither condition met; no consistent pattern
    Constraints: Use only rows where anomaly_confirmed is in {0, 1}. Do not print counterparty_masked.
-   Format: Table + three-point plain English interpretation (direction, spread, pattern type).
+   Format: Table + three-point plain English interpretation (direction, spread, pattern type). Then a
+     Narrative section: write 3 to 4 sentences explaining what the trend or pattern means operationally.
+     Describe whether the pattern requires immediate attention, routine monitoring, or investigation of
+     a specific week. Explain what a smooth trend versus a spike implies for resourcing decisions.
+     Conclude with the single most important operational implication for Q4.
 
    After printing the analysis, append Finding 2 to outputs/A_eda_findings.md:
    ### Finding 2 — Temporal Pattern
@@ -381,6 +391,9 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
    3-week rolling avg at end of Q4: [value]
    Pattern type: [smooth trend / spike / noise] — [one sentence justifying the classification]
    Operational implication: [one sentence — what should ops do differently based on this pattern?]
+   Briefing summary: [2 to 3 sentences in plain English — what is the temporal story, is the Q4 period
+     ending better or worse than it started, and what does the Head of Operations need to act on
+     before Q1?]
    ```
 
    ---
@@ -401,6 +414,10 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
      3. Calculate: what % of total confirmed anomaly dollar exposure does the top region account for?
    Constraints: Use only rows where anomaly_confirmed is in {0, 1}. Do not print counterparty_masked.
    Format: One combined table + concentration statement (e.g. "Top region = X% of total exposure").
+     Then a Narrative section: write 3 to 4 sentences explaining what the regional distribution means
+     for how Treasury Operations should allocate investigation resources. Address whether the top region
+     dominates by volume, by dollar value, or both, and whether any region presents a disproportionate
+     risk relative to its share of total payments.
    Checks: Sum of regional confirmed_counts must equal overall confirmed_count from Prompt 1.
 
    After printing the analysis, append Finding 3 to outputs/A_eda_findings.md:
@@ -409,6 +426,9 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
    PRIORITY region (top-2 in both count AND exposure): [region name, or "none identified"]
    Verification: sum of regional counts = [n] (must match overall confirmed count from Finding 1)
    Resource recommendation: [one sentence — where to deploy investigation resources first]
+   Briefing summary: [2 to 3 sentences in plain English — what is the geographic risk story, does one
+     region account for a disproportionate share of confirmed exposure, and what does this mean for
+     how the Operations team should prioritize its caseload?]
    ```
 
    ---
@@ -435,6 +455,11 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
         — Compare to overall mean risk_score
    Constraints: Exclude NaN from anomaly_confirmed and from risk_score columns. Do not print counterparty_masked.
    Format: Summary table + separation ratio statement + model verdict (STRONG SIGNAL / WEAK SIGNAL / INVERTED).
+     Then a Narrative section: write 3 to 4 sentences explaining what the separation ratio means for how
+     much the risk model can be trusted. Explain what a STRONG SIGNAL, WEAK SIGNAL, or INVERTED verdict
+     means in practical terms for a Treasury analyst relying on risk_score to prioritize their caseload.
+     If the verdict is INVERTED, explain the specific risk: analysts may be spending time on low-risk
+     payments while high-risk ones are ranked lower.
 
    After printing the analysis, append Finding 4 to outputs/A_eda_findings.md:
    ### Finding 4 — Risk Score Model Validation
@@ -444,6 +469,9 @@ Profile `data/treasury_payments.xlsx` to discover all 11 embedded data quality i
    Model verdict: [STRONG SIGNAL (>1.2) / WEAK SIGNAL (1.0 to 1.2) / INVERTED (<1.0)]
    Top cross-tab cell risk_score vs portfolio mean: [top cell mean] vs [overall mean] — [higher/lower/similar]
    Recommendation: [one sentence — is this risk model reliable for prioritizing investigations?]
+   Briefing summary: [2 to 3 sentences in plain English — what does the model verdict mean for how much
+     the Head of Operations can rely on risk_score, what is the practical consequence of this verdict
+     for the analyst team's daily workflow, and what follow-up action is warranted?]
    ```
    If model verdict is INVERTED: add a warning flag to the finding and flag it explicitly in the Phase 3 dashboard summary header.
 
