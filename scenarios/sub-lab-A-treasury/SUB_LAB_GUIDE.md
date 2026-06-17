@@ -9,6 +9,18 @@ Follow these steps using GitHub Copilot for ALL work. Complete phases in order.
 
 ---
 
+## The Situation
+
+You are a Treasury Data Analyst on the Operations Risk team at **Meridian Asset Management**, a fictional institutional asset manager. The Treasury Operations team monitors large-value payment flows across five regions and four client segments — Pension Funds, Sovereign Wealth funds, Family Offices, and Endowments. When a payment deviates from established patterns in amount, timing, or counterparty behavior, it is flagged for analyst review.
+
+At the end of Q4 2024, the team completed its quarterly review cycle. The results have not yet been briefed to the Head of Treasury Operations. Before that briefing can happen, someone needs to make sense of the raw flagged-payment data: confirm what was actually anomalous, identify where the risk is concentrated, and determine whether the team's risk scoring model is doing its job.
+
+That task has landed with you. You have been handed `data/treasury_payments.xlsx` — 500 flagged payment records from Q4 2024. The data has not been cleaned. It contains known quality issues that will affect your analysis if left unaddressed. Your job is to profile the data, clean it, run four analytical questions that build toward a briefing, and produce a visualization dashboard the Head of Operations can review.
+
+By the end of this scenario you will have answered: which payment types and client segments carry the highest confirmed anomaly rate, whether the anomaly volume is trending up or is a one-week spike, which region represents the greatest dollar exposure, and whether the risk scoring model is reliably separating confirmed anomalies from non-anomalies. Those four answers are the briefing.
+
+---
+
 ## Timing Overview
 
 | Phase | Time | Agent | Prompt | What You Do |
